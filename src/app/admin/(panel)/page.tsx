@@ -72,7 +72,7 @@ export default async function AdminHome() {
         aria-label="Jumlah lot per status"
         className="grid grid-cols-2 gap-px border-[1.5px] border-ink bg-ink sm:grid-cols-5"
       >
-        <Stat label="Total lot" value={cards.length} />
+        <Stat label="Total lot" value={cards.length} className="col-span-2 sm:col-span-1" />
         {(Object.keys(STATUS_LABEL) as LotStatus[]).map((s) => (
           <Stat
             key={s}
@@ -236,10 +236,12 @@ function Stat({
   label,
   value,
   href,
+  className = "",
 }: {
   label: string;
   value: number;
   href?: string;
+  className?: string;
 }) {
   const body = (
     <>
@@ -252,12 +254,12 @@ function Stat({
   return href ? (
     <Link
       href={href}
-      className="block bg-cream p-4 no-underline hover:bg-ivory"
+      className={`block bg-cream p-4 no-underline hover:bg-ivory ${className}`}
     >
       {body}
     </Link>
   ) : (
-    <div className="bg-paper p-4">{body}</div>
+    <div className={`bg-paper p-4 ${className}`}>{body}</div>
   );
 }
 

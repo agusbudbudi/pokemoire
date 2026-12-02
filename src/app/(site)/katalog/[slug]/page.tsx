@@ -4,6 +4,7 @@ import { LotDetail, LotDetailSkeleton } from "@/components/lot/LotDetail";
 import { getCardBySlug, listSlugs } from "@/lib/catalog";
 import { conditionShort, lotCode, setLine } from "@/lib/catalog/labels";
 import { rupiah } from "@/lib/format/currency";
+import { pageMeta } from "@/lib/seo/meta";
 
 /** Prerender semua lot yang ada saat build; lot baru dari admin dirender on-demand. */
 export async function generateStaticParams() {
@@ -16,19 +17,15 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { slug } = await props.params;
   const card = await getCardBySlug(slug);
-  if (!card) return { title: "Lot tidak ditemukan" };
+  if (!card) return { title: "Lot tidak ditemukan", robots: { index: false } };
   const title = `${card.name} · ${lotCode(card.lotNumber)}`;
-  const description = `${setLine(card)} · ${conditionShort(card.condition)} · ${rupiah(card.price)}. Booking lewat WhatsApp.`;
-  return {
-    title,
-    description,
-    alternates: { canonical: `/katalog/${card.slug}` },
-    openGraph: {
-      title,
-      description,
-      images: card.images.front ? [card.images.front] : undefined,
-    },
-  };
+  const parts = [setLine(card), conditionShort(card.condition), card.rarity, card.language]
+    .filter(Boolean)
+    .join(" · ");
+  const status = card.status === "sold" ? "Sudah terjual." : card.status === "booked" ? "Sedang dibooking." : "Booking lewat WhatsApp.";
+  const description = `${card.name} ${parts} · ${rupiah(card.price)}. Kartu original, foto asli kartu yang dijual. ${status}`;
+  // gambar share: ./opengraph-image.tsx (foto kartu + harga + logo)
+  return pageMeta({ title, description, path: `/katalog/${card.slug}` });
 }
 
 export default function LotPage(props: PageProps<"/katalog/[slug]">) {

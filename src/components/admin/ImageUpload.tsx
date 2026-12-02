@@ -11,7 +11,8 @@ const SHRINK_ABOVE_BYTES = 1.5 * 1024 * 1024;
  * form lot/event): file dikirim langsung ke Server Action, URL hasilnya
  * diteruskan lewat onUploaded untuk mengisi input path/URL.
  * Foto besar (mis. dari kamera HP) dikecilkan dulu di browser ke sisi
- * terpanjang 1600 px WebP, supaya muat di batas body function Vercel.
+ * terpanjang 1600 px JPEG, supaya muat di batas body function Vercel.
+ * JPEG (bukan WebP) supaya foto bisa dipakai di gambar share (next/og).
  */
 export function ImageUpload({
   folder,
@@ -73,19 +74,24 @@ export function ImageUpload({
 }
 
 async function shrink(file: File): Promise<File> {
-  if (file.size <= SHRINK_ABOVE_BYTES) return file;
+  const ogSafe = file.type === "image/jpeg" || file.type === "image/png";
+  if (ogSafe && file.size <= SHRINK_ABOVE_BYTES) return file;
   const bitmap = await createImageBitmap(file);
   const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
-  canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const ctx = canvas.getContext("2d")!;
+  // JPEG tidak punya alpha: isi putih dulu supaya area transparan (PNG) tidak jadi hitam
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
   bitmap.close();
   const blob = await new Promise<Blob | null>((r) =>
-    canvas.toBlob(r, "image/webp", 0.86),
+    canvas.toBlob(r, "image/jpeg", 0.86),
   );
   if (!blob) return file;
-  return new File([blob], file.name.replace(/\.\w+$/, "") + ".webp", {
-    type: "image/webp",
+  return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", {
+    type: "image/jpeg",
   });
 }

@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
-import { AdminNav, AdminNavFallback } from "@/components/admin/AdminNav";
+import {
+  AdminNav,
+  AdminNavFallback,
+  AdminTabBar,
+  AdminTabBarFallback,
+} from "@/components/admin/AdminNav";
 import { site } from "@/config/site";
 import { catalogSource } from "@/lib/catalog/source";
 import { adminAuthMode } from "@/lib/admin/mode";
@@ -37,31 +42,52 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
   const source = SOURCE_NOTE[catalogSource()];
   return (
     <div className="min-h-screen md:grid md:grid-cols-[232px_1fr]">
-      <aside className="border-b-[1.5px] border-ink bg-parchment md:sticky md:top-0 md:h-screen md:border-r-[1.5px] md:border-b-0">
-        <div className="flex items-center justify-between gap-3 px-4 py-4 md:block md:px-5 md:py-6">
+      {/* mobile: bar atas ringkas (sticky). desktop: sidebar penuh. */}
+      <aside className="sticky top-0 z-30 border-b-[1.5px] border-ink bg-parchment md:h-screen md:border-r-[1.5px] md:border-b-0">
+        <div className="flex items-center justify-between gap-3 px-4 py-2 md:block md:px-5 md:py-6">
           <Link href="/admin" className="flex items-center gap-2 no-underline">
             <Image
               src="/brand/logo-transparent.png"
               alt={site.name}
               width={471}
               height={372}
-              className="h-10 w-auto"
+              className="h-8 w-auto md:h-10"
             />
             <span className="font-mono text-[11px] tracking-[2px] text-rust">
               ADMIN
             </span>
           </Link>
-          <Link
-            href="/"
-            className="font-mono text-[11px] tracking-[1.5px] md:mt-4 md:block"
-          >
-            LIHAT SITUS ↗
-          </Link>
+          <div className="flex items-center md:mt-4 md:block">
+            <Link
+              href="/"
+              className="px-2 py-2.5 font-mono text-[11px] tracking-[1.5px] md:p-0"
+            >
+              <span className="md:hidden">SITUS ↗</span>
+              <span className="hidden md:inline">LIHAT SITUS ↗</span>
+            </Link>
+            <form action={refreshSiteCache} className="md:hidden">
+              <button
+                type="submit"
+                aria-label="Segarkan cache situs"
+                title="Segarkan cache situs"
+                className="cursor-pointer px-2 py-2 text-lg leading-none"
+              >
+                ↻
+              </button>
+            </form>
+            {adminAuthMode() === "password" && (
+              <form action={logout} className="md:hidden">
+                <button
+                  type="submit"
+                  className="cursor-pointer py-2.5 pl-2 font-mono text-[11px] tracking-[1.5px] text-rust"
+                >
+                  KELUAR
+                </button>
+              </form>
+            )}
+          </div>
         </div>
-        <nav
-          aria-label="Admin"
-          className="flex gap-1 overflow-x-auto px-3 pb-3 md:block md:space-y-1 md:px-3"
-        >
+        <nav aria-label="Admin" className="hidden space-y-1 px-3 md:block">
           <Suspense fallback={<AdminNavFallback />}>
             <AdminNav />
           </Suspense>
@@ -80,7 +106,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
             </dd>
           </div>
         </dl>
-        <form action={refreshSiteCache} className="px-5 pb-3 md:pt-6 md:pb-0">
+        <form action={refreshSiteCache} className="hidden px-5 pt-6 md:block">
           <button
             type="submit"
             title="Tampilkan perubahan yang dibuat di luar admin (script, dashboard Turso)"
@@ -90,7 +116,7 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           </button>
         </form>
         {adminAuthMode() === "password" && (
-          <form action={logout} className="px-5 pb-3 md:pt-6 md:pb-0">
+          <form action={logout} className="hidden px-5 pt-6 md:block">
             <button
               type="submit"
               className="cursor-pointer font-mono text-[11px] tracking-[1.5px] text-rust hover:underline"
@@ -100,6 +126,9 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
           </form>
         )}
       </aside>
+      <Suspense fallback={<AdminTabBarFallback />}>
+        <AdminTabBar />
+      </Suspense>
 
       <div className="min-w-0">
         {catalogSource() === "static" && (

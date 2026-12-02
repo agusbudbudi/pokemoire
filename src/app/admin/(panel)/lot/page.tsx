@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LotThumb } from "@/components/admin/LotThumb";
 import { PageHead } from "@/components/admin/PageHead";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 import { StatusSelect } from "@/components/admin/StatusSelect";
@@ -112,7 +113,7 @@ export default async function AdminLotList(props: PageProps<"/admin/lot">) {
             },
           )}
         </nav>
-        <form role="search" action="/admin/lot" className="flex gap-2">
+        <form role="search" action="/admin/lot" className="flex w-full gap-2 sm:w-auto">
           {status && <input type="hidden" name="status" value={status} />}
           <label className="sr-only" htmlFor="admin-q">
             Cari lot
@@ -123,7 +124,7 @@ export default async function AdminLotList(props: PageProps<"/admin/lot">) {
             type="search"
             defaultValue={q}
             placeholder="Nama, set, nomor lot…"
-            className="w-60 rounded-[2px] border-[1.5px] border-ink bg-cream px-3 py-2 text-sm"
+            className="min-w-0 flex-1 rounded-[2px] border-[1.5px] border-ink bg-cream px-3 py-2 text-base sm:w-60 sm:flex-none sm:text-sm"
           />
           <button
             type="submit"
@@ -139,7 +140,76 @@ export default async function AdminLotList(props: PageProps<"/admin/lot">) {
           Tidak ada lot yang cocok.
         </p>
       ) : (
-        <div className="overflow-x-auto">
+        <>
+        {/* mobile: kartu per lot */}
+        <ul className="md:hidden">
+          {cards.map((c) => (
+            <li
+              key={c.id}
+              className={`flex items-start gap-3 border-b border-mist py-3 ${c.id === savedId ? "bg-bubble/50" : ""}`}
+            >
+              <Link href={`/admin/lot/${c.id}`} tabIndex={-1} aria-hidden>
+                <LotThumb card={c} />
+              </Link>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-mono text-[11px] tracking-[1px] text-muted">
+                    {lotCode(c.lotNumber)}
+                  </span>
+                  <span className="text-sm font-semibold whitespace-nowrap">
+                    {rupiah(c.price)}
+                  </span>
+                </div>
+                <Link
+                  href={`/admin/lot/${c.id}`}
+                  className="block truncate font-semibold no-underline"
+                >
+                  {c.name}
+                </Link>
+                <div className="truncate text-xs text-muted">
+                  {c.setName} · {conditionShort(c.condition)} · stok {c.stock}
+                </div>
+                {(c.heroOrder || c.featured) && (
+                  <div className="mt-0.5 font-mono text-[11px]">
+                    {c.heroOrder && (
+                      <span className="mr-2 text-rust">HERO {c.heroOrder}</span>
+                    )}
+                    {c.featured && <span className="text-ochre">★ PILIHAN</span>}
+                  </div>
+                )}
+                <div className="mt-2 flex items-center gap-4">
+                  {store.writable ? (
+                    <StatusSelect
+                      key={c.status}
+                      id={c.id}
+                      status={c.status}
+                      label={c.name}
+                      options={STATUS_LABEL}
+                      action={setCardStatus}
+                    />
+                  ) : (
+                    <StatusBadge status={c.status} />
+                  )}
+                  <Link href={`/admin/lot/${c.id}`} className="py-1 text-sm">
+                    {store.writable ? "Edit" : "Lihat"}
+                  </Link>
+                  {c.status !== "draft" && (
+                    <Link
+                      href={`/katalog/${c.slug}`}
+                      className="py-1 text-sm text-muted"
+                      aria-label={`Buka ${c.name} di situs`}
+                    >
+                      Situs ↗
+                    </Link>
+                  )}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        {/* desktop: tabel */}
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[760px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-ink font-mono text-[11px] tracking-[1.5px] text-muted uppercase">
@@ -239,6 +309,7 @@ export default async function AdminLotList(props: PageProps<"/admin/lot">) {
             </tbody>
           </table>
         </div>
+        </>
       )}
     </>
   );

@@ -13,7 +13,7 @@ import type { Card } from "@/lib/catalog/types";
 import { rupiah } from "@/lib/format/currency";
 import { AddToCart } from "@/components/cart/AddToCart";
 import { toCartCard } from "@/lib/cart/card";
-import { jsonLd, productLd } from "@/lib/seo/jsonld";
+import { breadcrumbLd, jsonLd, productLd } from "@/lib/seo/jsonld";
 import { CardArt } from "./CardArt";
 import { lotHref, StatusTag } from "./LotCard";
 import { LotGallery } from "./LotGallery";
@@ -53,6 +53,10 @@ export async function LotDetail({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(productLd(card)) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLd(breadcrumbLd(card)) }}
       />
       <div className="mb-10 font-mono text-xs tracking-[2px]">
         <Link href="/katalog">← KATALOG</Link> / {lotCode(card.lotNumber)}

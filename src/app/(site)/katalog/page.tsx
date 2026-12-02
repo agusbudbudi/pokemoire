@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo/meta";
 import Link from "next/link";
 import { Suspense } from "react";
 import {
@@ -12,13 +13,13 @@ import {
 import { CatalogFilters } from "@/components/catalog/CatalogFilters";
 import { FilterSidebarSkeleton } from "@/components/catalog/FilterSidebar";
 
-export const metadata: Metadata = {
+// semua kombinasi filter menunjuk ke /katalog sebagai URL utama
+export const metadata: Metadata = pageMeta({
   title: "Katalog",
-  // semua kombinasi filter menunjuk ke /katalog sebagai URL utama
-  alternates: { canonical: "/katalog" },
   description:
     "Telusuri lot kartu Pokémon original: vintage, holo, graded, dan sealed. Saring per era, tipe, kondisi, dan harga.",
-};
+  path: "/katalog",
+});
 
 export default function KatalogPage(props: PageProps<"/katalog">) {
   return (

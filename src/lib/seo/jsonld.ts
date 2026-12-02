@@ -41,6 +41,25 @@ const AVAILABILITY: Record<Card["status"], string> = {
   draft: "https://schema.org/Discontinued",
 };
 
+/** Jejak halaman lot (Beranda › Katalog › lot) untuk hasil pencarian Google. */
+export function breadcrumbLd(card: Card) {
+  const items = [
+    { name: "Beranda", url: abs("/") },
+    { name: "Katalog", url: abs("/katalog") },
+    { name: `${card.name} · ${lotCode(card.lotNumber)}`, url: abs(`/katalog/${card.slug}`) },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: it.url,
+    })),
+  };
+}
+
 /** Data terstruktur Product untuk halaman detail lot (harga & stok di hasil Google). */
 export function productLd(card: Card) {
   const url = abs(`/katalog/${card.slug}`);

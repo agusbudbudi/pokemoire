@@ -6,7 +6,7 @@ import { useFormStatus } from "react-dom";
 /** Komponen form admin bersama (lot & event). */
 
 export const inputCls =
-  "w-full rounded-[2px] border-[1.5px] border-ink/70 bg-cream px-3 py-2 text-[15px] aria-[invalid=true]:border-rust disabled:opacity-60";
+  "w-full rounded-[2px] border-[1.5px] border-ink/70 bg-cream px-3 py-2 text-base md:text-[15px] aria-[invalid=true]:border-rust disabled:opacity-60";
 
 export function Field<K extends string>({
   name,

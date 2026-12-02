@@ -10,13 +10,14 @@ import {
   RAW_CONDITIONS,
 } from "@/content/faq";
 import { jsonLd } from "@/lib/seo/jsonld";
+import { pageMeta } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Tanya Jawab",
   description:
     "Cara booking, pembayaran, pengiriman, keaslian, dan panduan kondisi kartu Pokémon (NM, LP, PSA, BGS, CGC) di Pokémoire.",
-  alternates: { canonical: "/faq" },
-};
+  path: "/faq",
+});
 
 /** Data terstruktur FAQPage. Jawaban yang belum diisi ([ISI: ...]) tidak dimasukkan. */
 function faqLd() {

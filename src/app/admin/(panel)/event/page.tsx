@@ -120,7 +120,53 @@ function EventTable({
       {events.length === 0 ? (
         <p className="border-y-[1.5px] border-ink py-6 text-muted">{empty}</p>
       ) : (
-        <div className="overflow-x-auto border-t-[1.5px] border-ink">
+        <>
+        {/* mobile: kartu per event */}
+        <ul className={`border-t-[1.5px] border-ink md:hidden ${muted ? "opacity-70" : ""}`}>
+          {events.map((ev) => (
+            <li
+              key={ev.id}
+              className={`flex items-start gap-3 border-b border-mist py-3 ${ev.id === highlight ? "bg-bubble/50" : ""}`}
+            >
+              <EventThumb event={ev} />
+              <div className="min-w-0 flex-1">
+                <div className="font-mono text-[11px] text-muted">{dateLine(ev)}</div>
+                <Link
+                  href={`/admin/event/${ev.id}`}
+                  className="block truncate font-semibold no-underline"
+                >
+                  {ev.title}
+                </Link>
+                <div className="truncate text-xs text-muted">
+                  {EVENT_KIND[ev.kind].label}
+                  {ev.location && ` · ${ev.location}`}
+                </div>
+                <div className="mt-2 flex items-center gap-4">
+                  {writable ? (
+                    <StatusSelect
+                      key={ev.status}
+                      id={ev.id}
+                      status={ev.status}
+                      label={ev.title}
+                      options={EVENT_STATUS_LABEL}
+                      action={setEventStatus}
+                    />
+                  ) : (
+                    <span className="font-mono text-xs uppercase">
+                      {EVENT_STATUS_LABEL[ev.status]}
+                    </span>
+                  )}
+                  <Link href={`/admin/event/${ev.id}`} className="py-1 text-sm">
+                    {writable ? "Edit" : "Lihat"}
+                  </Link>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        {/* desktop: tabel */}
+        <div className="hidden overflow-x-auto border-t-[1.5px] border-ink md:block">
           <table
             className={`w-full min-w-[720px] border-collapse text-left text-sm ${muted ? "opacity-70" : ""}`}
           >
@@ -200,6 +246,7 @@ function EventTable({
             </tbody>
           </table>
         </div>
+        </>
       )}
     </section>
   );

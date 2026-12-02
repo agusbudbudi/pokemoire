@@ -2,10 +2,24 @@
  * Konfigurasi toko. Isi lewat environment variable (lihat .env.example).
  * Nilai default berupa placeholder yang jelas terlihat kalau lupa di-set.
  */
+function vercelUrl(): string | undefined {
+  const host =
+    process.env.VERCEL_ENV === "production"
+      ? process.env.VERCEL_PROJECT_PRODUCTION_URL
+      : process.env.VERCEL_URL;
+  return host ? `https://${host}` : undefined;
+}
+
 export const site = {
   name: "Pokémoire",
   tagline: "Memories in every card",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /**
+   * URL utama situs untuk link kanonis, sitemap, dan gambar share.
+   * Kosong di Vercel → production: domain produksi project; preview: URL
+   * deployment itu sendiri (supaya gambar share preview menunjuk ke preview,
+   * bukan ke produksi yang belum punya perubahannya).
+   */
+  url: process.env.NEXT_PUBLIC_SITE_URL || vercelUrl() || "http://localhost:3000",
   /** format internasional tanpa +, mis. 6281234567890 */
   whatsapp: process.env.NEXT_PUBLIC_WA_NUMBER ?? "62XXXXXXXXXX",
   instagram: process.env.NEXT_PUBLIC_IG_HANDLE ?? "@pokemoire",

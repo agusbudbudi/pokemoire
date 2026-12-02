@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Caveat,
   Fraunces,
@@ -8,6 +8,7 @@ import {
 import Script from "next/script";
 import { heroDarkInitScript } from "@/components/landing/hero-dark";
 import { site } from "@/config/site";
+import { OG_BASE } from "@/lib/seo/meta";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -34,19 +35,35 @@ const caveat = Caveat({
   weight: "600",
 });
 
+const DEFAULT_TITLE = `${site.name} - Kartu Pokémon Original, Dikurasi`;
+const DEFAULT_DESCRIPTION =
+  "Kartu Pokémon original dari era Base Set sampai rilis terbaru. Setiap kartu difoto, dicek kondisinya, dan dicatat seperti barang lelang. Booking lewat WhatsApp.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} - Kartu Pokémon Original, Dikurasi`,
-    template: `%s · ${site.name}`,
-  },
-  description:
-    "Kartu Pokémon original dari era Base Set sampai rilis terbaru. Setiap kartu difoto, dicek kondisinya, dan dicatat seperti barang lelang. Booking lewat WhatsApp.",
-  openGraph: {
-    siteName: site.name,
-    locale: "id_ID",
-    type: "website",
-  },
+  applicationName: site.name,
+  title: { default: DEFAULT_TITLE, template: `%s · ${site.name}` },
+  description: DEFAULT_DESCRIPTION,
+  keywords: [
+    "kartu Pokémon",
+    "Pokémon TCG",
+    "jual kartu Pokémon",
+    "kartu Pokémon original",
+    "kartu Pokémon graded",
+    "PSA",
+    `kartu Pokémon ${site.city}`,
+  ],
+  // title/description og & twitter TIDAK diisi di sini: Next mengisinya dari
+  // title/description halaman masing-masing. Halaman jangan mengisi openGraph
+  // sendiri (menggantikan objek ini, gambar root ikut hilang), lihat pageMeta.
+  openGraph: { ...OG_BASE },
+  twitter: { card: "summary_large_image" },
+  // nomor harga/lot jangan dijadikan link telepon otomatis di Safari iOS
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#16182b",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
