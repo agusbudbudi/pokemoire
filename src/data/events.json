@@ -1,0 +1,63 @@
+[
+  {
+    "id": "ev_001",
+    "slug": "open-pack-night-desember",
+    "title": "Open Pack Night",
+    "summary": "Buka booster bareng, tukar kartu dobel, dan foto pull terbaikmu.",
+    "kind": "meetup",
+    "startDate": "2026-12-13T19:00:00+07:00",
+    "endDate": "2026-12-13T22:00:00+07:00",
+    "location": "Medan",
+    "status": "published",
+    "createdAt": "2026-12-01T08:00:00Z",
+    "updatedAt": "2026-12-01T08:00:00Z"
+  },
+  {
+    "id": "ev_002",
+    "slug": "promo-akhir-tahun",
+    "title": "Promo Akhir Tahun",
+    "summary": "Potongan khusus untuk booking 3 lot atau lebih sekaligus.",
+    "kind": "promo",
+    "startDate": "2026-12-20",
+    "endDate": "2026-12-31",
+    "location": "Online via WhatsApp",
+    "status": "published",
+    "createdAt": "2026-12-01T08:00:00Z",
+    "updatedAt": "2026-12-01T08:00:00Z"
+  },
+  {
+    "id": "ev_003",
+    "slug": "turnamen-casual-januari",
+    "title": "Turnamen Casual",
+    "summary": "Format Standard, terbuka untuk pemula. Hadiah booster untuk 3 besar.",
+    "kind": "tournament",
+    "startDate": "2027-01-10T13:00:00+07:00",
+    "location": "Medan",
+    "status": "published",
+    "createdAt": "2026-12-01T08:00:00Z",
+    "updatedAt": "2026-12-01T08:00:00Z"
+  },
+  {
+    "id": "ev_004",
+    "slug": "restock-vintage-januari",
+    "title": "Restock Lot Vintage",
+    "summary": "Lot Base Set, Jungle, dan Fossil baru masuk katalog.",
+    "kind": "release",
+    "startDate": "2027-01-17",
+    "location": "Katalog online",
+    "cta": { "label": "Lihat katalog vintage", "href": "/katalog?era=vintage" },
+    "status": "published",
+    "createdAt": "2026-12-01T08:00:00Z",
+    "updatedAt": "2026-12-01T08:00:00Z"
+  },
+  {
+    "id": "ev_005",
+    "slug": "contoh-draft",
+    "title": "Contoh event draft (tidak tampil)",
+    "kind": "other",
+    "startDate": "2027-02-01",
+    "status": "draft",
+    "createdAt": "2026-12-01T08:00:00Z",
+    "updatedAt": "2026-12-01T08:00:00Z"
+  }
+]

@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# katalog yang dikelola admin panel (CATALOG_SOURCE=local)
+/data/

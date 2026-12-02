@@ -1,26 +1,166 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #f2eadb;
+  --color-sand: #e9dfcb;
+  --color-parchment: #efe6d6;
+  --color-cream: #fffcf5;
+  --color-ivory: #fff7ea;
+  --color-ink: #16182b;
+  --color-ink-soft: #2b2d42;
+  --color-muted: #4a4a5c;
+  --color-mist: #c9c2b0;
+  --color-rust: #b23a26;
+  --color-ochre: #8a6212;
+  --color-gold: #e2b65c;
+  --color-bubble: #d8f3c8;
+  --color-wa: #7be0a0;
+
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), cursive;
+
+  --ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-spin-slow: spin 22s linear infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-padding-top: 88px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  a {
+    color: var(--color-ink);
+    transition: color 0.15s;
+  }
+  a:hover {
+    color: var(--color-rust);
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-rust);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility halftone {
+  background-image: radial-gradient(
+    rgba(22, 24, 43, 0.22) 1.2px,
+    transparent 1.6px
+  );
+  background-size: 9px 9px;
+}
+
+@utility ticket-edge {
+  background: radial-gradient(
+      circle at 8px -2px,
+      var(--color-paper) 6px,
+      transparent 6.5px
+    )
+    0 0 / 16px 10px repeat-x;
+}
+
+/* Header transparan di atas hero gelap (beranda), solid setelah scroll.
+   Sengaja di luar @layer supaya menang atas utility Tailwind header. */
+.site-header {
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
+}
+html[data-hero-dark] .site-header:not([data-scrolled]) {
+  background-color: transparent;
+  border-bottom-color: transparent;
+}
+.site-header .hdr-logo {
+  transition: filter 0.3s;
+}
+/* garis tepi emas mengikuti bentuk logo (bayangan tajam tanpa blur di 4 arah) */
+html[data-hero-dark] .site-header:not([data-scrolled]) .hdr-logo {
+  filter: drop-shadow(1.5px 0 0 var(--color-gold))
+    drop-shadow(-1.5px 0 0 var(--color-gold))
+    drop-shadow(0 1.5px 0 var(--color-gold))
+    drop-shadow(0 -1.5px 0 var(--color-gold));
+}
+html[data-hero-dark] .site-header:not([data-scrolled]) .hdr-link {
+  color: var(--color-paper);
+}
+html[data-hero-dark] .site-header:not([data-scrolled]) .hdr-link:hover,
+html[data-hero-dark]
+  .site-header:not([data-scrolled])
+  .hdr-link[aria-current="page"] {
+  color: var(--color-gold);
+}
+html[data-hero-dark] .site-header:not([data-scrolled]) .hdr-search {
+  color: var(--color-paper);
+  border-color: rgba(242, 234, 219, 0.5);
+}
+html[data-hero-dark]
+  .site-header:not([data-scrolled])
+  .hdr-search
+  input::placeholder,
+html[data-hero-dark] .site-header:not([data-scrolled]) .hdr-search span {
+  color: rgba(242, 234, 219, 0.65);
+}
+html[data-hero-dark] .site-header:not([data-scrolled]) .hdr-cta {
+  background-color: var(--color-gold);
+  color: var(--color-ink);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translate3d(-10px, 0, 0);
+  }
+  to {
+    transform: translate3d(14px, -6px, 0);
+  }
+}
+
+@keyframes field-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

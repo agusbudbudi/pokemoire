@@ -1,0 +1,297 @@
+[
+  {
+    "id": "c_001",
+    "slug": "lot-001-charizard-holo-base-set",
+    "lotNumber": 1,
+    "name": "Charizard Holo",
+    "nameAccent": "Holo",
+    "setName": "Base Set",
+    "setVariant": "Unlimited",
+    "releaseYear": 1999,
+    "cardNumber": "4/102",
+    "era": "vintage",
+    "energyType": "fire",
+    "category": "holo-rare",
+    "condition": {
+      "kind": "graded",
+      "company": "PSA",
+      "grade": "8",
+      "label": "NM-MT",
+      "certNumber": ""
+    },
+    "rarity": "Rare Holo",
+    "language": "Inggris",
+    "price": 12500000,
+    "stock": 1,
+    "status": "available",
+    "images": {
+      "front": "/cards/dummy-mew.png"
+    },
+    "description": "Slab utuh tanpa retak, centering rapi, kilau holo masih tajam di bawah lampu. Lot pembuka yang pas untuk memulai koleksi era Base Set.",
+    "featured": true,
+    "heroOrder": 3,
+    "createdAt": "2026-11-20T08:00:00Z",
+    "updatedAt": "2026-11-20T08:00:00Z"
+  },
+  {
+    "id": "c_002",
+    "slug": "lot-002-blastoise-holo-base-set",
+    "lotNumber": 2,
+    "name": "Blastoise Holo",
+    "nameAccent": "Holo",
+    "setName": "Base Set",
+    "setVariant": "Unlimited",
+    "releaseYear": 1999,
+    "cardNumber": "2/102",
+    "era": "vintage",
+    "energyType": "water",
+    "category": "holo-rare",
+    "condition": {
+      "kind": "raw",
+      "grade": "NM"
+    },
+    "rarity": "Rare Holo",
+    "language": "Inggris",
+    "price": 4200000,
+    "stock": 1,
+    "status": "available",
+    "images": {
+      "front": "/cards/dummy-squirtle.png"
+    },
+    "featured": true,
+    "heroOrder": 1,
+    "createdAt": "2026-11-20T08:05:00Z",
+    "updatedAt": "2026-11-20T08:05:00Z"
+  },
+  {
+    "id": "c_003",
+    "slug": "lot-003-pikachu-vmax-vivid-voltage",
+    "lotNumber": 3,
+    "name": "Pikachu VMAX",
+    "nameAccent": "VMAX",
+    "setName": "Vivid Voltage",
+    "releaseYear": 2020,
+    "cardNumber": "44/185",
+    "era": "modern",
+    "energyType": "lightning",
+    "category": "holo-rare",
+    "condition": {
+      "kind": "raw",
+      "grade": "NM"
+    },
+    "rarity": "Rare Holo VMAX",
+    "language": "Inggris",
+    "price": 1350000,
+    "stock": 1,
+    "status": "available",
+    "images": {
+      "front": "/cards/dummy-snorlax.png"
+    },
+    "featured": true,
+    "createdAt": "2026-11-21T08:00:00Z",
+    "updatedAt": "2026-11-21T08:00:00Z"
+  },
+  {
+    "id": "c_004",
+    "slug": "lot-004-mewtwo-ex-pokemon-151",
+    "lotNumber": 4,
+    "name": "Mewtwo ex",
+    "nameAccent": "ex",
+    "setName": "Pokémon 151",
+    "releaseYear": 2023,
+    "cardNumber": "150/165",
+    "era": "modern",
+    "energyType": "psychic",
+    "category": "holo-rare",
+    "condition": {
+      "kind": "raw",
+      "grade": "NM"
+    },
+    "rarity": "Double Rare",
+    "language": "Inggris",
+    "price": 950000,
+    "stock": 1,
+    "status": "available",
+    "images": {
+      "front": "/cards/dummy-mewtwo.png"
+    },
+    "featured": true,
+    "heroOrder": 2,
+    "createdAt": "2026-11-21T08:05:00Z",
+    "updatedAt": "2026-11-21T08:05:00Z"
+  },
+  {
+    "id": "c_005",
+    "slug": "lot-005-venusaur-holo-base-set",
+    "lotNumber": 5,
+    "name": "Venusaur Holo",
+    "nameAccent": "Holo",
+    "setName": "Base Set",
+    "setVariant": "Unlimited",
+    "releaseYear": 1999,
+    "cardNumber": "15/102",
+    "era": "vintage",
+    "energyType": "grass",
+    "category": "holo-rare",
+    "condition": {
+      "kind": "raw",
+      "grade": "LP"
+    },
+    "rarity": "Rare Holo",
+    "language": "Inggris",
+    "price": 2800000,
+    "stock": 1,
+    "status": "available",
+    "images": {
+      "front": "/cards/dummy-bulbasaur.png"
+    },
+    "featured": false,
+    "createdAt": "2026-11-22T08:00:00Z",
+    "updatedAt": "2026-11-22T08:00:00Z"
+  },
+  {
+    "id": "c_006",
+    "slug": "lot-006-gyarados-holo-base-set",
+    "lotNumber": 6,
+    "name": "Gyarados Holo",
+    "nameAccent": "Holo",
+    "setName": "Base Set",
+    "setVariant": "Unlimited",
+    "releaseYear": 1999,
+    "cardNumber": "6/102",
+    "era": "vintage",
+    "energyType": "water",
+    "category": "holo-rare",
+    "condition": {
+      "kind": "graded",
+      "company": "PSA",
+      "grade": "9",
+      "label": "MINT",
+      "certNumber": ""
+    },
+    "rarity": "Rare Holo",
+    "language": "Inggris",
+    "price": 6400000,
+    "stock": 1,
+    "status": "available",
+    "images": {
+      "front": "/cards/dummy-squirtle.png"
+    },
+    "featured": false,
+    "createdAt": "2026-11-22T08:05:00Z",
+    "updatedAt": "2026-11-22T08:05:00Z"
+  },
+  {
+    "id": "c_007",
+    "slug": "lot-007-umbreon-vmax-alt-art-evolving-skies",
+    "lotNumber": 7,
+    "name": "Umbreon VMAX Alt Art",
+    "nameAccent": "Alt Art",
+    "setName": "Evolving Skies",
+    "releaseYear": 2021,
+    "cardNumber": "215/203",
+    "era": "modern",
+    "energyType": "darkness",
+    "category": "holo-rare",
+    "condition": {
+      "kind": "graded",
+      "company": "BGS",
+      "grade": "9.5",
+      "label": "GEM MINT",
+      "certNumber": ""
+    },
+    "rarity": "Secret Rare",
+    "language": "Inggris",
+    "price": 18000000,
+    "stock": 1,
+    "status": "available",
+    "images": {
+      "front": "/cards/dummy-mew.png"
+    },
+    "featured": false,
+    "createdAt": "2026-11-23T08:00:00Z",
+    "updatedAt": "2026-11-23T08:00:00Z"
+  },
+  {
+    "id": "c_008",
+    "slug": "lot-008-zapdos-holo-fossil",
+    "lotNumber": 8,
+    "name": "Zapdos Holo",
+    "nameAccent": "Holo",
+    "setName": "Fossil",
+    "setVariant": "Unlimited",
+    "releaseYear": 1999,
+    "cardNumber": "15/62",
+    "era": "vintage",
+    "energyType": "lightning",
+    "category": "holo-rare",
+    "condition": {
+      "kind": "raw",
+      "grade": "LP"
+    },
+    "rarity": "Rare Holo",
+    "language": "Inggris",
+    "price": 1800000,
+    "stock": 1,
+    "status": "booked",
+    "images": {
+      "front": "/cards/dummy-snorlax.png"
+    },
+    "featured": false,
+    "createdAt": "2026-11-23T08:05:00Z",
+    "updatedAt": "2026-11-28T10:00:00Z"
+  },
+  {
+    "id": "c_009",
+    "slug": "lot-009-leafeon-vstar-crown-zenith",
+    "lotNumber": 9,
+    "name": "Leafeon VSTAR",
+    "nameAccent": "VSTAR",
+    "setName": "Crown Zenith",
+    "releaseYear": 2023,
+    "cardNumber": "GG35/GG70",
+    "era": "modern",
+    "energyType": "grass",
+    "category": "holo-rare",
+    "condition": {
+      "kind": "raw",
+      "grade": "NM"
+    },
+    "rarity": "Galarian Gallery",
+    "language": "Inggris",
+    "price": 450000,
+    "stock": 1,
+    "status": "available",
+    "images": {
+      "front": "/cards/dummy-bulbasaur.png"
+    },
+    "featured": false,
+    "createdAt": "2026-11-24T08:00:00Z",
+    "updatedAt": "2026-11-24T08:00:00Z"
+  },
+  {
+    "id": "c_010",
+    "slug": "lot-010-booster-bundle-pokemon-151",
+    "lotNumber": 10,
+    "name": "Booster Bundle Pokémon 151",
+    "nameAccent": "151",
+    "setName": "Pokémon 151",
+    "releaseYear": 2023,
+    "era": "modern",
+    "energyType": "colorless",
+    "category": "sealed",
+    "condition": {
+      "kind": "sealed"
+    },
+    "language": "Inggris",
+    "price": 650000,
+    "stock": 2,
+    "status": "available",
+    "images": {
+      "front": "/cards/dummy-snorlax.png"
+    },
+    "featured": false,
+    "createdAt": "2026-11-25T08:00:00Z",
+    "updatedAt": "2026-11-25T08:00:00Z"
+  }
+]
